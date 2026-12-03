@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tavola – Digital menus with WhatsApp ordering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fcefe7;--bg2:#f7dfd3;--card:#fff8f4;--ink:#101010;--muted:#6a5650;--line:#efd6ca;--wine:#7c1d2e;--wine-d:#5e1422;--peach:#fcefe7;--ease:cubic-bezier(.22,1,.36,1);color-scheme:light;
+--sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg) 0,var(--bg2) 100%);color:var(--ink);font-family:var(--sf);font-weight:500;font-size:17px;line-height:1.5;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--sf);font-weight:800;letter-spacing:-.04em;line-height:1.04;margin:0}
+h1{font-size:clamp(2.8rem,7.4vw,5.4rem);letter-spacing:-.05em;font-weight:800}
+h2{font-size:clamp(2.1rem,4.8vw,3.4rem);margin-bottom:.5em}
+h3{font-size:1.3rem;font-weight:700;letter-spacing:-.025em;line-height:1.2}
+p{margin:0 0 1em;max-width:60ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.logo{height:32px;width:auto;display:block;mix-blend-mode:multiply}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pill-nav{position:sticky;top:12px;z-index:20;margin:12px auto 0;max-width:1076px;background:rgba(255,248,244,.82);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border:1px solid var(--line);border-radius:999px;padding:10px 12px 10px 24px;display:flex;align-items:center;justify-content:space-between;width:calc(100% - 28px)}
+.pill-nav .links{display:flex;gap:28px;font-size:.95rem;font-weight:600}
+.pill-nav .links a{text-decoration:none;color:var(--muted);transition:color .5s var(--ease)}
+.pill-nav .links a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--wine);color:#fff;text-decoration:none;font-family:var(--sf);font-size:1rem;font-weight:700;letter-spacing:-.01em;padding:15px 28px;border-radius:999px;border:2px solid var(--wine);cursor:pointer;transition:transform .6s var(--ease),background .5s var(--ease),color .5s var(--ease)}
+.btn:hover{transform:scale(1.025);background:var(--wine-d);border-color:var(--wine-d)}
+.btn.sm{padding:10px 20px;font-size:.93rem}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--peach);border-color:var(--ink)}
+.btn.light{background:var(--peach);color:var(--wine);border-color:var(--peach)}
+.btn.light:hover{background:#fff;border-color:#fff}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:68px 0 52px}
+.hero .lead{font-size:1.3rem;line-height:1.42;font-weight:500;margin:22px 0 30px;max-width:29em;color:var(--muted)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;display:grid;place-items:center;padding:24px 0}
+.stage:before{content:"";position:absolute;inset:6% 4%;border-radius:50%;background:radial-gradient(closest-side,rgba(124,29,46,.16),transparent);animation:glow 9s ease-in-out infinite}
+@keyframes glow{0%,100%{transform:scale(.94);opacity:.7}50%{transform:scale(1.06);opacity:1}}
+.phone{position:relative;z-index:2;background:var(--card);border-radius:40px;padding:18px;width:100%;max-width:380px;box-shadow:0 40px 80px -20px rgba(94,20,34,.35);border:6px solid var(--ink)}
+.phone h3{font-size:1.1rem}
+.sub{font-size:.82rem;color:var(--muted);margin:2px 0 8px;font-weight:500}
+.item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+.item b{display:block;font-weight:600;line-height:1.2;font-size:.95rem}
+.item small{color:var(--muted);font-weight:500}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:30px;height:30px;border-radius:50%;border:0;background:var(--line);color:var(--ink);font-size:1.1rem;font-weight:700;cursor:pointer;line-height:1;transition:transform .5s var(--ease),background .4s}
+.qty button.add{background:var(--wine);color:#fff}
+.qty button:active{transform:scale(.9)}
+.qty span{min-width:1.2em;text-align:center;font-weight:700}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.fields input,.fields select{width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:.86rem;font-weight:500}
+.bubble-l{font-size:.75rem;color:var(--muted);margin:6px 0}
+.bubble{background:#dcf8c6;color:#14261a;border-radius:18px 18px 4px 18px;padding:11px 13px;font-size:.82rem;font-weight:500;line-height:1.42;white-space:pre-wrap;min-height:84px;word-break:break-word;animation:soft .8s var(--ease)}
+@keyframes soft{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tile{position:absolute;z-index:3;width:64px;height:64px;border-radius:20px;background:rgba(255,248,244,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 18px 40px -12px rgba(94,20,34,.3);display:grid;place-items:center;color:var(--wine);animation:bob 8s ease-in-out infinite}
+.tile .ic{width:30px;height:30px}
+.t1{left:-2%;top:8%}.t2{right:0;top:24%;animation-delay:-2.6s}.t3{left:2%;bottom:10%;animation-delay:-5s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+/* ticker */
+.ticker{overflow:hidden;white-space:nowrap;padding:18px 0;font-size:1.15rem;font-weight:700;letter-spacing:-.02em;color:var(--wine);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.ticker div{display:inline-block;animation:slide 60s linear infinite}
+.ticker span{margin:0 20px}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* panels */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:36px;padding:64px 56px;margin:36px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.how{background:#fff;border-radius:26px;padding:26px}
+.how p{color:var(--muted);margin:8px 0 0}
+.badge{width:52px;height:52px;border-radius:16px;background:rgba(124,29,46,.09);color:var(--wine);display:grid;place-items:center;margin-bottom:18px}
+.badge .ic{width:26px;height:26px}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:32px 44px;margin-top:30px}
+.feats>div{display:grid;grid-template-columns:52px 1fr;gap:0 16px}
+.feats .badge{margin:0;grid-row:span 2}
+.feats p{margin:4px 0 0;color:var(--muted)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.plan{background:#fff;border-radius:28px;padding:30px;display:flex;flex-direction:column;border:2px solid transparent}
+.plan.top{border-color:var(--wine)}
+.plan .tag{align-self:flex-start;background:var(--wine);color:#fff;font-size:.78rem;font-weight:700;padding:3px 12px;border-radius:999px;margin-bottom:8px}
+.price{font-size:2.8rem;font-weight:800;letter-spacing:-.05em;margin:12px 0 2px;line-height:1}
+.price small{font-size:1rem;font-weight:600;color:var(--muted);letter-spacing:0}
+.plan ul{list-style:none;padding:0;margin:18px 0 24px;flex:1}
+.plan li{padding:7px 0 7px 30px;position:relative;font-size:.97rem;font-weight:500}
+.plan li:before{content:"";position:absolute;left:0;top:10px;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237c1d2e' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.500l4.500 4.500L19 7.500'/%3E%3C/svg%3E") center/contain no-repeat}
+.plan .btn{text-align:center}
+details{border-top:1px solid var(--line);padding:20px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{font-weight:700;cursor:pointer;font-size:1.12rem;letter-spacing:-.02em}
+details p{margin:10px 0 0;color:var(--muted)}
+.cta{background:var(--wine);color:var(--peach);border-radius:36px;text-align:center;padding:84px 28px;margin:36px 0}
+.cta h2{max-width:14ch;margin:0 auto .45em}
+.cta p{margin:0 auto 30px;max-width:34em;color:rgba(252,239,231,.85)}
+footer.card{background:var(--card);border:1px solid var(--line);border-radius:36px;padding:56px;margin:0 auto 40px}
+.foot-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.tag2{font-size:1.2rem;font-weight:700;color:var(--wine);margin-top:8px;letter-spacing:-.02em}
+.cols{display:grid;grid-template-columns:auto auto;gap:6px 48px;font-size:1.5rem;font-weight:800;letter-spacing:-.035em}
+.cols a{text-decoration:none;transition:color .5s var(--ease)}
+.cols a:hover{color:var(--wine)}
+.foot-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:36px}
+.socials{display:flex;gap:10px;margin-top:10px}
+.socials a{width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--peach);display:grid;place-items:center;transition:transform .6s var(--ease),background .5s var(--ease)}
+.socials a:hover{transform:translateY(-3px);background:var(--wine)}
+.socials .ic{width:21px;height:21px}
+.legal{display:flex;gap:20px;flex-wrap:wrap;font-size:.88rem;color:var(--muted);font-weight:500}
+.legal a{text-decoration:none}
+.rv{opacity:0;transform:translateY(16px);transition:opacity 1.2s var(--ease) var(--d,0s),transform 1.2s var(--ease) var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media (max-width:860px){
+.hero{grid-template-columns:1fr;padding-top:40px}
+.grid3,.plans,.feats{grid-template-columns:1fr}
+.panel,footer.card{padding:36px 24px;border-radius:28px}
+.pill-nav .links{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+.bill{font-size:.85rem;font-weight:600;color:var(--wine);margin-bottom:2px}
+.callout{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 22px;margin:22px 0 4px;max-width:none}
+.callout .badge{margin:0;width:44px;height:44px;border-radius:14px;flex:none}
+.callout p{margin:0;max-width:none}
+.callout a{color:var(--wine);font-weight:700}
+.demo-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;margin-top:28px;align-items:stretch}
+.demo-grid>div{background:#fff;border-radius:28px;padding:30px}
+.qr-box{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+#qr{padding:12px;background:#fff;border:1px solid var(--line);border-radius:20px;min-width:164px;min-height:164px;display:grid;place-items:center}
+#qr img,#qr canvas{display:block}
+.legal a{transition:color .5s var(--ease)}
+.legal a:hover{color:var(--wine)}
+.ov{display:none;position:fixed;inset:0;z-index:60;background:linear-gradient(180deg,var(--bg),var(--bg2));overflow:auto;overscroll-behavior:contain;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.ov.open{display:block;animation:soft .7s var(--ease)}html.lock{overflow:hidden}
+.ov-bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 22px;background:rgba(252,239,231,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.demo-badge{font-size:.85rem;font-weight:700;color:var(--wine);background:rgba(124,29,46,.09);padding:6px 14px;border-radius:999px}
+.doc{max-width:760px;margin:0 auto;padding:44px 22px 90px}
+.doc h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:6px}
+.doc h3{margin:28px 0 8px;font-size:1.2rem}
+.doc p,.doc li{color:var(--muted);max-width:none}
+.doc ul{padding-left:22px;margin:0 0 1em}
+.doc .upd{font-size:.9rem;margin-bottom:24px}
+.todo{background:#ffe08a;color:#3a2a00;padding:0 5px;border-radius:5px;font-weight:700}
+.menu-app{max-width:640px;margin:0 auto;padding:26px 18px 30px}
+.m-head{display:flex;gap:16px;align-items:center;margin-bottom:20px}
+.m-logo{width:62px;height:62px;border-radius:20px;background:var(--wine);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.3rem;letter-spacing:-.03em;flex:none}
+.m-head h1{font-size:1.9rem}
+.m-head p{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+.chips{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto}
+.chip{border:0;background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:.92rem;padding:9px 18px;border-radius:999px;cursor:pointer;transition:background .5s var(--ease),color .5s var(--ease)}
+.chip.on{background:var(--ink);color:var(--peach)}
+.mi{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:16px 18px;margin-bottom:10px;animation:soft .7s var(--ease) both}
+.mi b{font-size:1.02rem;font-weight:700;letter-spacing:-.02em}
+.mi p{margin:2px 0 4px;font-size:.88rem;color:var(--muted)}
+.mi .pr{font-weight:700;color:var(--wine)}
+.cartbar{position:sticky;bottom:14px;margin:0 auto;max-width:600px;width:calc(100% - 28px);display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:var(--peach);border-radius:999px;padding:10px 10px 10px 24px;font-weight:700;box-shadow:0 20px 40px -12px rgba(0,0,0,.4);animation:soft .6s var(--ease)}
+.cartbar[hidden],.sheet[hidden]{display:none}
+.sheet{position:fixed;inset:0;z-index:70;background:rgba(16,16,16,.5);display:flex;align-items:flex-end;justify-content:center;padding:12px;animation:soft .5s var(--ease)}
+.sheet-in{background:var(--card);border-radius:30px;padding:24px;width:100%;max-width:520px;max-height:92vh;overflow:auto}
+.sheet-in .fields{grid-template-columns:1fr}
+.sheet-in .fields input,.sheet-in .fields select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:.92rem}
+.sheet-in .bubble{min-height:0;font-size:.85rem}
+.sheet-btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.note-demo{margin-top:12px;background:rgba(124,29,46,.09);color:var(--wine);border-radius:14px;padding:12px 14px;font-weight:600;font-size:.9rem}
+@media (max-width:860px){.demo-grid{grid-template-columns:1fr}}
+
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.sumbox{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 20px;margin:0 0 8px}
+.sumbox p{margin:0;color:var(--ink)}
+.doc a{color:var(--wine);font-weight:700}
+.doc ol{padding-left:22px;margin:0 0 1em}
+.pbox{background:#fff;border-radius:24px;padding:22px 26px;margin:16px 0}
+.pbox h3{margin:0 0 8px}
+.pbox ul,.pbox ol{margin:0}
+.doc .price{margin:8px 0 0}
+.agree{display:flex;gap:12px;align-items:flex-start;margin:22px 0 6px;font-size:.95rem;color:var(--ink)}
+.agree input{width:22px;height:22px;margin-top:2px;accent-color:var(--wine);flex:none}
+.doc .fine{font-size:.85rem}
+.doc table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.93rem}
+.doc td,.doc th{border-top:1px solid var(--line);padding:8px 10px 8px 0;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:var(--ink);font-weight:700}
+.flegal{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-menu" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.5A3.5 3.5 0 0 1 7.5 3h9A3.5 3.5 0 0 1 20 6.5v6a3.5 3.5 0 0 1-3.5 3.5H12l-4.500 4v-4A3.500 3.500 0 0 1 4 12.500z"/><path d="M9 9.500l2 2 4-4"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.200 0 1.800-.8 1.500-1.800-.3-1 .2-1.700 1.200-1.700H17a4 4 0 0 0 4-4C21 6.500 17 3 12 3z"/><circle cx="7.500" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="10" cy="7.500" r="1" fill="currentColor" stroke="none"/><circle cx="14.500" cy="7.500" r="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M8.500 8V7a3.500 3.500 0 0 1 7 0v1"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.500-5.800"/><path d="M20 4v4h-4"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.500-5h13L20 9M4 9a2.500 2.500 0 0 0 5 0 2.500 2.500 0 0 0 5 0 2.500 2.500 0 0 0 5 0M5.500 12v8h13v-8M10 20v-4.500h4V20"/></symbol>
+<symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 11h1.500a2.500 2.500 0 0 1 0 5H16M8.500 3.500v2M12 3.500v2"/></symbol>
+<symbol id="i-fork" viewBox="0 0 24 24"><path d="M7 3v6a2.500 2.500 0 0 0 2.500 2.500M12 3v6a2.500 2.500 0 0 1-2.500 2.500M9.500 3v18M17 21V3c-2.500 1.200-4 3.800-4 7.500 0 2 1.200 3 4 3"/></symbol>
+<symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.800"/><circle cx="17" cy="7" r=".8" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.500 20.500l1.300-4.200A8.500 8.500 0 1 1 8 19.300z"/><path d="M9 8.800c.2 3 2.500 5.400 5.600 5.700l1.300-1.300-2-1.100-.9.800a4.600 4.600 0 0 1-2-2l.8-.9-1-2z"/></symbol>
+<symbol id="i-tt" viewBox="0 0 24 24"><path d="M14 4v10.500a3.500 3.500 0 1 1-3.500-3.500M14 4c.4 2.600 2 4.200 5 4.400"/></symbol>
+</svg>
+
+<nav class="pill-nav" aria-label="Main">
+<a href="#top" aria-label="Tavola"><img class="logo" src="data:image/jpeg;base64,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" alt="Tavola"></a>
+<div class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#demo-info">Demo</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+<a class="btn sm wa" href="#" target="_blank" rel="noopener">Message us</a>
+</nav>
+
+<main id="top">
+<div class="wrap hero">
+<div>
+<h1>Your menu, online. Orders, in your WhatsApp.</h1>
+<p class="lead">Tavola builds the website and digital menu for your café, restaurant or bakery. Customers pick their items, and a complete order lands in your chat, ready to confirm.</p>
+<div class="cta-row"><a class="btn wa" href="#" target="_blank" rel="noopener">Get my digital menu</a><a class="btn ghost" href="#demo">View sample menu</a></div>
+</div>
+<div class="stage">
+<div class="tile t1"><svg class="ic"><use href="#i-cup"/></svg></div>
+<div class="tile t2"><svg class="ic"><use href="#i-fork"/></svg></div>
+<div class="tile t3"><svg class="ic"><use href="#i-bag"/></svg></div>
+<div class="phone" aria-label="Interactive demo">
+<h3>Sunny Bites Café</h3>
+<div class="sub">Try it: add items and watch the order write itself.</div>
+<div id="items"></div>
+<div class="fields">
+<input id="loc" value="128 Main St, Apt 4" aria-label="Delivery address">
+<select id="pay" aria-label="Payment method"><option>Card on delivery</option><option>Cash</option><option>Apple Pay</option></select>
+</div>
+<div class="bubble-l">What arrives on the shop’s WhatsApp:</div>
+<div class="bubble" id="msg" aria-live="polite"></div>
+</div>
+</div>
+</div>
+
+<div class="ticker" aria-hidden="true"><div><span>Cafés</span><span>•</span><span>Restaurants</span><span>•</span><span>Bakeries</span><span>•</span><span>Pizzerias</span><span>•</span><span>Food trucks</span><span>•</span><span>Juice bars</span><span>•</span><span>Bistros</span><span>•</span><span>Cafés</span><span>•</span><span>Restaurants</span><span>•</span><span>Bakeries</span><span>•</span><span>Pizzerias</span><span>•</span><span>Food trucks</span><span>•</span><span>Juice bars</span><span>•</span><span>Bistros</span><span>•</span></div></div>
+
+<div class="wrap">
+<section class="panel rv" id="how">
+<h2>From paper menu to online in three steps.</h2>
+<div class="grid3">
+<div class="how"><div class="badge"><svg class="ic"><use href="#i-menu"/></svg></div><h3>We collect your menu</h3><p>Send us photos, prices and your logo. Starting from zero? We start with you.</p></div>
+<div class="how"><div class="badge"><svg class="ic"><use href="#i-phone"/></svg></div><h3>We build your site</h3><p>A menu with your colors and identity, plus an order button wired to your number.</p></div>
+<div class="how"><div class="badge"><svg class="ic"><use href="#i-chat"/></svg></div><h3>You receive clear orders</h3><p>Items, total, address and payment arrive in one message. No back-and-forth.</p></div>
+</div>
+</section>
+
+<section class="panel rv" id="features">
+<h2>Built for businesses that aren’t online yet.</h2>
+<div class="feats">
+<div><div class="badge"><svg class="ic"><use href="#i-palette"/></svg></div><h3>Your identity, not a template</h3><p>Colors, logo and photos from your business, so the site feels like yours.</p></div>
+<div><div class="badge"><svg class="ic"><use href="#i-bag"/></svg></div><h3>Orders without confusion</h3><p>Items, delivery location, payment method and notes, all in one message.</p></div>
+<div><div class="badge"><svg class="ic"><use href="#i-refresh"/></svg></div><h3>Quick menu updates</h3><p>Price changed or a dish sold out? Send us the change and it goes live.</p></div>
+<div><div class="badge"><svg class="ic"><use href="#i-store"/></svg></div><h3>Small shop or large chain</h3><p>From a single counter to multiple locations, each with its own number.</p></div>
+</div>
+</section>
+
+<section class="panel rv" id="demo-info">
+<h2>See exactly what you’re getting.</h2>
+<p style="color:var(--muted)">Open a working sample menu, the same kind we build for your business. Add items, enter a delivery address and see the WhatsApp order message it creates.</p>
+<div class="demo-grid">
+<div>
+<div class="badge"><svg class="ic"><use href="#i-menu"/></svg></div>
+<h3>Sample menu: Sunny Bites Café</h3>
+<p style="color:var(--muted);margin:8px 0 22px">Categories, prices, an order cart and a ready-to-send order message. It’s a demo, so nothing is actually sent.</p>
+<a class="btn" href="#demo">View sample menu</a>
+</div>
+<div class="qr-box">
+<div id="qr" aria-label="QR code for the sample menu"></div>
+<p style="color:var(--muted);margin:0;font-weight:600;font-size:.92rem">Scan with your phone to open the sample menu.</p>
+</div>
+</div>
+</section>
+
+<section class="panel rv" id="pricing">
+<h2>Simple monthly plans.</h2>
+<p style="color:var(--muted)">Each plan is a hosted digital menu subscription: we set up your site, host it and keep it updated. There is no setup fee, and hosting, domain and maintenance are included. All prices are in US dollars.</p>
+<div class="callout"><div class="badge"><svg class="ic"><use href="#i-refresh"/></svg></div><p><b>Recurring monthly subscription.</b> You are billed every month until you cancel. Cancel anytime and you keep access until the end of the month you’ve paid for. See our <a href="#refunds">Refund &amp; Cancellation Policy</a> and <a href="#terms">Terms of Service</a>.</p></div>
+<div class="plans">
+<div class="plan"><h3>Starter</h3><div class="price">$24.99<small> /month</small></div><div class="bill">Billed monthly · Cancel anytime</div>
+<ul><li>Digital menu up to 30 items</li><li>WhatsApp ordering</li><li>Your logo and colors</li><li>Hosting and domain included</li></ul><a class="btn" data-plan="Starter" href="#" target="_blank" rel="noopener">Choose Starter</a></div>
+<div class="plan top"><span class="tag">Most popular</span><h3>Pro</h3><div class="price">$34.99<small> /month</small></div><div class="bill">Billed monthly · Cancel anytime</div>
+<ul><li>Everything in Starter</li><li>Unlimited items and categories</li><li>Dish photos</li><li>Delivery zones and fees</li><li>Menu updates included</li></ul><a class="btn" data-plan="Pro" href="#" target="_blank" rel="noopener">Choose Pro</a></div>
+<div class="plan"><h3>Multi-location</h3><div class="price">$49.99<small> /month</small></div><div class="bill">Billed monthly · Cancel anytime</div>
+<ul><li>Everything in Pro</li><li>Multiple locations</li><li>A WhatsApp number per location</li><li>Priority support</li></ul><a class="btn" data-plan="Multi-location" href="#" target="_blank" rel="noopener">Choose Multi-location</a></div>
+</div>
+</section>
+
+<section class="panel rv" id="faq">
+<h2>Questions, answered.</h2>
+<details><summary>Do I need an existing website or social media?</summary><p>No. We start from scratch. All we need is your menu, even handwritten, and your WhatsApp number.</p></details>
+<details><summary>Is this a subscription? How do I cancel?</summary><p>Yes. Each plan is a monthly subscription that renews automatically. You can cancel anytime by messaging us on WhatsApp, and you keep access until the end of your current paid month.</p></details>
+<details><summary>What is your refund policy?</summary><p>You can request a refund within 14 days of your first payment. If your site hasn’t been published yet, it’s a full refund. Full details are in our <a href="#refunds" style="color:var(--wine);font-weight:700">Refund &amp; Cancellation Policy</a>.</p></details>
+<details><summary>Is there a setup fee?</summary><p>No. You only pay the monthly price of your plan. Setting up your site is included.</p></details>
+<details><summary>Who processes the payment?</summary><p>Payments are handled by Lemon Squeezy, our merchant of record. It takes your payment securely, adds VAT or sales tax where required and sends your receipt. Tavola never sees your card details.</p></details>
+<details><summary>How long does it take?</summary><p>Once we have your menu and photos, most sites are ready in a few days. We’ll confirm the exact timing with you.</p></details>
+<details><summary>How do I receive orders?</summary><p>In your WhatsApp, as a clean message with everything the customer picked. You still handle service your own way.</p></details>
+<details><summary>Do you work with businesses in the US and Europe?</summary><p>Yes. Menus can be in your language and prices in your currency. We walk you through the contract on WhatsApp first.</p></details>
+</section>
+
+<section class="cta rv">
+<h2>Ready to put your menu online?</h2>
+<p>Message us on WhatsApp. We’ll explain how it works, what it costs and when you can start taking orders.</p>
+<a class="btn light wa" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+</section>
+
+<footer class="card">
+<div class="foot-top">
+<div><img class="logo" style="height:38px" src="data:image/jpeg;base64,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" alt="Tavola"><div class="tag2">Your menu, online.</div></div>
+<div class="cols"><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#features">Features</a><a class="wa" href="#" target="_blank" rel="noopener">Contact</a><a href="#pricing">Pricing</a></div>
+</div>
+<div class="foot-bot">
+<div><div style="font-weight:600">Stay connected</div>
+<div class="socials">
+<a href="#" aria-label="Instagram"><svg class="ic"><use href="#i-insta"/></svg></a>
+<a class="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic"><use href="#i-wa"/></svg></a>
+<a href="#" aria-label="TikTok"><svg class="ic"><use href="#i-tt"/></svg></a>
+</div></div>
+<div class="legal"><a href="#terms">Terms of Service</a><a href="#privacy">Privacy Policy</a><a href="#refunds">Refund &amp; Cancellation</a></div>
+<div class="legal flegal"><span>© 2026 Tavola · Angola</span><a href="mailto:companytavola@gmail.com">companytavola@gmail.com</a><span>WhatsApp +244 964 365 656</span><span>Payments by Lemon Squeezy, merchant of record.</span></div>
+</div>
+</footer>
+</div>
+</main>
+
+
+<div class="ov" id="demo" role="dialog" aria-label="Sample menu">
+<div class="ov-bar"><span class="demo-badge">Live sample menu · Demo only</span><a class="btn sm ghost" data-close href="#demo-info">Close</a></div>
+<div class="menu-app">
+<div class="m-head"><div class="m-logo">SB</div><div><h1>Sunny Bites Café</h1><p>Fresh coffee &amp; bakes · Open daily 8am – 9pm</p></div></div>
+<div class="chips" id="chips"></div>
+<div id="menu"></div>
+</div>
+<div class="cartbar" id="cartbar" hidden><span id="cartinfo"></span><button type="button" class="btn light sm" id="review">Review order</button></div>
+<div class="sheet" id="sheet" hidden><div class="sheet-in">
+<h3 style="margin-bottom:12px">Your order</h3>
+<div class="fields"><input id="sname" placeholder="Your name" value="Alex" aria-label="Your name"><input id="saddr" placeholder="Delivery address" value="128 Main St, Apt 4" aria-label="Delivery address"><select id="spay" aria-label="Payment method"><option>Card on delivery</option><option>Cash</option><option>Apple Pay</option></select></div>
+<div class="bubble-l">Message that opens in WhatsApp:</div>
+<div class="bubble" id="smsg"></div>
+<div class="sheet-btns"><button type="button" class="btn" id="send">Send order on WhatsApp</button><button type="button" class="btn ghost" id="back">Back to menu</button></div>
+<div class="note-demo" id="dnote" hidden>This is a demo, so nothing was sent. On a live Tavola site, this button opens the restaurant’s WhatsApp with the message above.</div>
+</div></div>
+</div>
+
+<div class="ov" id="terms" role="dialog" aria-label="Terms of Service"><div class="ov-bar"><span class="demo-badge">Terms of Service</span><a class="btn sm ghost" data-close href="#top">Close</a></div><article class="doc"><h1>Terms of Service</h1><p class="upd">Last updated: December 2, 2026</p><div class="sumbox"><p><b>In short:</b> Tavola sets up and hosts a digital menu website for your food or drink business for a monthly fee. You can cancel anytime. We take no commission on your orders and we are not part of the sale between you and your customers.</p></div><h3>1. Who we are</h3><p>These terms are between you and Tavola (“Tavola”, “we”, “us”), a business based in Angola. Contact: <a href="mailto:companytavola@gmail.com">companytavola@gmail.com</a> or WhatsApp +244 964 365 656.</p><h3>2. What we provide</h3><p>Tavola provides a hosted digital menu website (the “Service”). Depending on your plan, this includes setting up your site with your menu, prices, logo and photos, hosting, a web address, updates you request, and a button that lets your customers send you their order as a ready-written WhatsApp message. The plans, features and prices are shown on our website at the time you subscribe.</p><h3>3. Who can subscribe</h3><p>The Service is intended for businesses. You confirm you are at least 18, that you are authorised to act for your business, and that the information you give us is accurate. If you are a consumer, nothing in these terms limits your mandatory legal rights.</p><h3>4. Getting started</h3><p>After you subscribe, we contact you by WhatsApp or email to collect your menu content. We aim to deliver your site within 5 business days after we receive everything we need. Delays caused by missing or late content from you extend this time.</p><h3>5. Prices, billing and taxes</h3><p>Plans are monthly subscriptions priced in US dollars: Starter $24.99, Pro $34.99 and Multi-location $49.99 per month. There is no setup fee. Your subscription renews automatically every month at the same price until you cancel. VAT or sales tax, where it applies, is calculated and shown at checkout before you pay.</p><p>Our orders are processed by Lemon Squeezy, which acts as merchant of record. It collects payment, handles taxes and invoicing, and sends your receipt, and its buyer terms apply to the payment transaction. We never see or store your full card details.</p><h3>6. Price changes</h3><p>If we change the price of your plan, we will tell you at least 30 days before it applies. The new price applies from your next renewal after that notice. If you do not agree, you can cancel before it takes effect.</p><h3>7. Cancelling</h3><p>You can cancel anytime by emailing or messaging us, or through the customer portal linked in your Lemon Squeezy receipt. Cancellation takes effect at the end of the month you have already paid for, and you will not be charged again. Refunds are explained in our <a href="#refunds">Refund &amp; Cancellation Policy</a>.</p><h3>8. Your content</h3><p>You keep ownership of your content: menus, prices, descriptions, logos and photos. You give us permission to use it to build, host and display your site. You confirm that you have the right to use it, that it is lawful and that it does not infringe anyone else’s rights. You are solely responsible for the accuracy of your prices, opening hours and allergen and food information.</p><h3>9. Our work</h3><p>Tavola keeps all rights in its templates, designs, software and know-how. We give you a non-exclusive right to use your site for your business for as long as your subscription is active.</p><h3>10. Orders from your customers</h3><p>Your customers choose items on your site and send you an order message by WhatsApp. Tavola does not take, process, prepare or deliver orders and is not a party to the sale between you and your customers. You are responsible for confirming and fulfilling orders, for collecting payment from your customers, and for complying with food safety, consumer and tax laws that apply to your business.</p><h3>11. Acceptable use</h3><p>You must not use the Service for anything unlawful, deceptive or harmful, to sell goods or services you are not allowed to sell, or to upload content that is offensive, infringing or malicious. We may remove content or suspend a site that breaks these rules, and we will explain why where we can.</p><h3>12. Third-party services</h3><p>The Service relies on providers we do not control, such as WhatsApp (Meta), web hosting and our payment provider. We are not responsible for outages or changes made by them, but we will work with you to find a solution.</p><h3>13. Availability and support</h3><p>We work to keep your site online and secure, and we may carry out maintenance from time to time. We cannot promise the Service will be uninterrupted or error-free. Support is available by email and WhatsApp, and we usually reply within 1 to 2 business days.</p><h3>14. Suspension and ending the contract</h3><p>We may suspend or end your subscription if you seriously or repeatedly break these terms or if a payment fails and is not fixed after we ask. We may also stop offering the Service by giving you at least 30 days’ notice, in which case we will refund any prepaid period you will not be able to use. When your subscription ends your site goes offline. We keep your menu content for 30 days in case you want to come back, and you can ask us for a copy during that time.</p><h3>15. Liability</h3><p>We provide the Service with reasonable care and skill. To the extent the law allows, we are not liable for indirect or consequential losses, including lost profits, lost orders or loss of goodwill. Our total liability to you for anything arising from the Service is limited to the amount you paid us in the 12 months before the event. Nothing in these terms excludes liability that cannot lawfully be excluded, such as for fraud or intentional wrongdoing.</p><h3>16. Changes to these terms</h3><p>We may update these terms. For material changes we will notify you at least 30 days in advance by email or WhatsApp. If you keep using the Service after the change takes effect, you accept the updated terms. You can cancel before then if you do not agree.</p><h3>17. Governing law and disputes</h3><p>These terms are governed by the laws of Angola. If you have a problem, please contact us first so we can try to solve it quickly. Courts in Angola have jurisdiction, except that if you are a consumer in the European Union or elsewhere, you keep the mandatory protections and the right to bring a claim in the courts of the country where you live.</p><h3>18. Contact</h3><p><a href="mailto:companytavola@gmail.com">companytavola@gmail.com</a> or WhatsApp +244 964 365 656.</p></article></div>
+<div class="ov" id="privacy" role="dialog" aria-label="Privacy Policy"><div class="ov-bar"><span class="demo-badge">Privacy Policy</span><a class="btn sm ghost" data-close href="#top">Close</a></div><article class="doc"><h1>Privacy Policy</h1><p class="upd">Last updated: December 2, 2026</p><div class="sumbox"><p><b>In short:</b> we collect only what we need to talk to you, build your site and bill you. We do not sell your data and we do not use advertising trackers. Payments are handled by Lemon Squeezy, not by us.</p></div><h3>1. Who is responsible</h3><p>Tavola (“we”, “us”), a business based in Angola, is responsible for the personal data described here. Contact: <a href="mailto:companytavola@gmail.com">companytavola@gmail.com</a> or WhatsApp +244 964 365 656.</p><h3>2. What we collect and why</h3><table><tr><th>Data</th><th>Why we use it</th><th>Legal basis (GDPR)</th></tr>
+<tr><td>Name, email, WhatsApp number and what you tell us when you message us</td><td>Answer your questions and give you information about our plans</td><td>Steps before a contract, legitimate interests</td></tr>
+<tr><td>Business details, menu, prices, logo, photos</td><td>Build, host and update your site</td><td>Performing our contract</td></tr>
+<tr><td>Subscription and billing details, such as plan, status and country</td><td>Manage your subscription and meet tax and accounting duties</td><td>Contract, legal obligation</td></tr>
+<tr><td>Technical data such as IP address and browser type in server logs</td><td>Keep the website secure and working</td><td>Legitimate interests</td></tr></table><p>Card and payment details are collected and processed by Lemon Squeezy. We do not see or store them.</p><h3>3. Orders made on customer sites</h3><p>On the menu sites we build, the order message is created in the visitor’s browser and opened in WhatsApp, addressed to the business. Tavola does not receive or store the contents of those orders or the visitor’s delivery details.</p><h3>4. Who we share data with</h3><p>Only with providers that help us run the service: Lemon Squeezy (payments, taxes and invoicing, which handles payment data as an independent controller under its own privacy policy), our web hosting provider, WhatsApp (Meta) and Google (email and fonts) when you use those services to contact us or load our website. We may also share data when the law requires it. We do not sell personal data and we do not share it for advertising.</p><h3>5. Cookies and similar technologies</h3><p>Our website does not use advertising or analytics cookies. Our site loads a font from Google Fonts, which may receive your IP address. The Lemon Squeezy checkout is a separate site and sets its own cookies, described in its privacy and cookie notices.</p><h3>6. International transfers</h3><p>We operate from Angola and our providers may process data in the European Union, the United States and other countries. Where required, we rely on safeguards such as the standard contractual clauses used by our providers, and we limit the data we send to what is necessary.</p><h3>7. How long we keep data</h3><p>Enquiries that do not become a subscription: up to 12 months after our last contact. Customer content: while your subscription is active and for 30 days after it ends, unless you ask us to delete it sooner. Billing and tax records: for as long as the law requires.</p><h3>8. Your rights</h3><p>Depending on where you live, you have the right to access, correct, delete or export your personal data, to object to or restrict how we use it, and to withdraw consent at any time. To make a request, contact us at <a href="mailto:companytavola@gmail.com">companytavola@gmail.com</a>. We will reply within one month. You can also complain to your local data protection authority and, in Angola, to the national data protection authority.</p><h3>9. Security</h3><p>We use reasonable technical and organisational measures to protect your data, such as encrypted connections and limiting who can access it. No system is completely secure, so please tell us promptly if you suspect a problem.</p><h3>10. Children</h3><p>Our services are for businesses and are not directed at children under 16.</p><h3>11. Changes</h3><p>We will update this policy when our practices change, and show the date at the top. For material changes we will notify customers directly.</p></article></div>
+<div class="ov" id="refunds" role="dialog" aria-label="Refund & Cancellation Policy"><div class="ov-bar"><span class="demo-badge">Refund & Cancellation Policy</span><a class="btn sm ghost" data-close href="#top">Close</a></div><article class="doc"><h1>Refund &amp; Cancellation Policy</h1><p class="upd">Last updated: December 2, 2026</p><div class="sumbox"><p><b>In short:</b> cancel anytime and keep your site until the end of the month you paid for. You can ask for a refund within 14 days of your first payment. We refund in full if your site has not been published yet.</p></div><h3>1. Cancel anytime</h3><p>Tavola plans are monthly subscriptions with no minimum term. To cancel, email <a href="mailto:companytavola@gmail.com">companytavola@gmail.com</a>, message us on WhatsApp at +244 964 365 656, or use the customer portal link in your Lemon Squeezy receipt. Cancel before your next renewal date to avoid the next charge. Your cancellation takes effect at the end of the month you have already paid for, and your site stays online until then. We confirm every cancellation in writing.</p><h3>2. 14-day refund on your first payment</h3><p>You can ask for a refund within 14 days of your first payment.</p><ul><li>If we have <b>not yet published</b> your site, you get a <b>full refund</b>.</li><li>If your site has already been published, contact us. We review your request in good faith, and may refund the payment in full or in part, taking into account the work already done.</li></ul><h3>3. Renewals and unused time</h3><p>After your first payment, renewals are not refundable, and we do not refund partial months, unused time or plan downgrades. The exceptions are: a billing error or duplicate charge, a significant period where we failed to provide the Service (in which case we will credit or refund the affected time), and any refund that the law gives you.</p><h3>4. Changing plans</h3><p>Contact us to move to a different plan. Changes apply from your next billing date unless we agree otherwise with you in writing. Your menu and content stay as they are.</p><h3>5. How refunds are paid</h3><p>Our payments are processed by Lemon Squeezy, our merchant of record. Approved refunds go back to the original payment method, normally within 5 to 10 business days depending on your bank. Where relevant, tax paid on a refunded payment is refunded as well. Lemon Squeezy’s own buyer terms also apply to refunds on payments it processes.</p><h3>6. Your legal rights</h3><p>Nothing in this policy limits any mandatory rights you have as a consumer, including any right to cancel a digital service contract that applies where you live.</p><h3>7. Disputes with your bank</h3><p>If there is a problem with a charge, please contact us first. We can usually fix it faster than a card dispute, and we will answer within 2 business days.</p><h3>8. After you cancel</h3><p>When your paid period ends your site goes offline. We keep your menu content for 30 days in case you come back, and you can ask us for a copy during that time. After 30 days we delete it.</p><h3>9. Contact</h3><p><a href="mailto:companytavola@gmail.com">companytavola@gmail.com</a> or WhatsApp +244 964 365 656.</p></article></div>
+<div class="ov" id="plan" role="dialog" aria-label="Subscribe">
+<div class="ov-bar"><span class="demo-badge">Secure subscription</span><a class="btn sm ghost" data-close href="#pricing">Close</a></div>
+<div class="doc">
+<p class="upd" style="margin-bottom:6px">You’re subscribing to</p>
+<h1>Tavola <span id="pn"></span></h1>
+<div class="price"><span id="pp"></span><small> /month</small></div>
+<div class="bill">Billed monthly · Cancel anytime · No setup fee</div>
+<div class="pbox"><h3>What’s included</h3><ul id="pf"></ul></div>
+<div class="pbox"><h3>Your subscription at a glance</h3><ul>
+<li><b>Price:</b> <span id="pp2"></span> per month in US dollars. No setup fee.</li>
+<li><b>Renewal:</b> renews automatically every month at the same price until you cancel.</li>
+<li><b>Taxes:</b> VAT or sales tax, where it applies, is calculated and shown at checkout before you pay.</li>
+<li><b>Cancel:</b> anytime. Your site stays online until the end of the month you’ve paid for.</li>
+<li><b>Refund:</b> request one within 14 days of your first payment (full refund if your site isn’t published yet).</li></ul></div>
+<div class="pbox"><h3>What happens next</h3><ol>
+<li>You pay securely through Lemon Squeezy and receive your receipt by email.</li>
+<li>We contact you on WhatsApp or email to collect your menu, prices, logo and photos.</li>
+<li>We build your site and send you the link, usually within 5 business days of receiving your content.</li></ol></div>
+<label class="agree"><input type="checkbox" id="agree"><span>I have read and agree to the <a href="#terms">Terms of Service</a>, the <a href="#privacy">Privacy Policy</a> and the <a href="#refunds">Refund &amp; Cancellation Policy</a>.</span></label>
+<div class="sheet-btns"><button type="button" class="btn" id="pay" disabled>Continue to secure payment</button><a class="btn ghost" id="pwa" href="#" target="_blank" rel="noopener">Get more info on WhatsApp</a></div>
+<p class="fine" id="pnote" hidden></p>
+<p class="fine" style="margin-top:14px">Payments are processed by Lemon Squeezy, our merchant of record. Tavola never sees or stores your card details. Questions before you subscribe? Email <a href="mailto:companytavola@gmail.com">companytavola@gmail.com</a> or message us on WhatsApp.</p>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+var WA="244964365656"; // REPLACE with Tavola's WhatsApp Business number (country code + number, digits only)
+var t=encodeURIComponent("Hi Tavola! I'd like to know how to get a digital menu for my business.");
+document.querySelectorAll(".wa").forEach(function(a){a.href="https://wa.me/"+WA+"?text="+t});
+document.querySelectorAll("[data-plan]").forEach(function(a){a.href="#plan";a.removeAttribute("target")});
+var items=[["Classic burger",11.5],["Iced latte",4.75],["Butter croissant",3.5],["Margherita slice",4]];
+var q=[0,0,0,0],sp=[];
+function usd(n){return "$"+n.toFixed(2)}
+var box=document.getElementById("items");
+items.forEach(function(it,i){
+var d=document.createElement("div");d.className="item";
+d.innerHTML='<div><b>'+it[0]+'</b><small>'+usd(it[1])+'</small></div><div class="qty"><button type="button" aria-label="Remove '+it[0]+'">−</button><span>0</span><button type="button" class="add" aria-label="Add '+it[0]+'">+</button></div>';
+var b=d.querySelectorAll("button"),s=d.querySelector("span");sp[i]=s;
+b[0].onclick=function(){if(q[i]>0){q[i]--;s.textContent=q[i];draw()}};
+b[1].onclick=function(){q[i]++;s.textContent=q[i];draw()};
+box.appendChild(d)});
+function draw(){
+var L=[],tot=0,m=document.getElementById("msg");
+items.forEach(function(it,i){if(q[i]){L.push(q[i]+"x "+it[0]+" – "+usd(it[1]*q[i]));tot+=it[1]*q[i]}});
+var n=m.cloneNode();m.parentNode.replaceChild(n,m);
+n.textContent=tot?"Hi Sunny Bites! I’d like to order:\n\n"+L.join("\n")+"\n\nTotal: "+usd(tot)+"\nDeliver to: "+(document.getElementById("loc").value||"to be confirmed")+"\nPayment: "+document.getElementById("pay").value:"Add an item to see the order being written."}
+document.getElementById("loc").oninput=draw;document.getElementById("pay").onchange=draw;
+q[0]=1;q[1]=2;sp[0].textContent=1;sp[1].textContent=2;draw();
+document.querySelectorAll(".grid3,.plans,.feats").forEach(function(g){Array.prototype.forEach.call(g.children,function(c,i){c.classList.add("rv");c.style.setProperty("--d",(.1+i*.12)+"s")})});
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.1});
+document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+
+(function(){
+var cats={"Coffee":[["Espresso","Double shot with rich crema",3],["Iced latte","Espresso, cold milk and ice",4.75],["Cappuccino","Silky steamed milk",4.25]],"Bakery":[["Butter croissant","Baked fresh every morning",3.5],["Cinnamon roll","Warm, with cream cheese glaze",4.25],["Blueberry muffin","Soft, with real berries",3.75]],"Lunch":[["Classic burger","Beef patty, cheddar, house sauce",11.5],["Margherita slice","Tomato, mozzarella, basil",4],["Avocado toast","Sourdough, lime, chili flakes",9]]};
+var names=Object.keys(cats),cur=names[0],cart={};
+function usd(n){return "$"+n.toFixed(2)}
+var chips=document.getElementById("chips"),menu=document.getElementById("menu");
+function chg(k,p,d,s){var c=cart[k]||(cart[k]={q:0,p:p});c.q=Math.max(0,c.q+d);if(!c.q)delete cart[k];s.textContent=cart[k]?cart[k].q:0;bar()}
+function drawChips(){chips.innerHTML="";names.forEach(function(n){var b=document.createElement("button");b.type="button";b.className="chip"+(n===cur?" on":"");b.textContent=n;b.onclick=function(){cur=n;drawChips();drawMenu()};chips.appendChild(b)})}
+function drawMenu(){menu.innerHTML="";cats[cur].forEach(function(it,i){var k=it[0],d=document.createElement("div");d.className="mi";d.style.animationDelay=(i*.08)+"s";
+d.innerHTML='<div><b>'+k+'</b><p>'+it[1]+'</p><span class="pr">'+usd(it[2])+'</span></div><div class="qty"><button type="button" aria-label="Remove '+k+'">−</button><span>'+(cart[k]?cart[k].q:0)+'</span><button type="button" class="add" aria-label="Add '+k+'">+</button></div>';
+var b=d.querySelectorAll("button"),s=d.querySelector(".qty span");
+b[0].onclick=function(){chg(k,it[2],-1,s)};b[1].onclick=function(){chg(k,it[2],1,s)};menu.appendChild(d)})}
+function totals(){var n=0,t=0;for(var k in cart){n+=cart[k].q;t+=cart[k].q*cart[k].p}return[n,t]}
+function bar(){var x=totals(),cb=document.getElementById("cartbar");cb.hidden=!x[0];document.getElementById("cartinfo").textContent=x[0]+(x[0]>1?" items · ":" item · ")+usd(x[1])}
+function msg(){var L=[],x=totals();for(var k in cart)L.push(cart[k].q+"x "+k+" – "+usd(cart[k].q*cart[k].p));
+document.getElementById("smsg").textContent="Hi Sunny Bites! I’d like to order:\n\n"+L.join("\n")+"\n\nTotal: "+usd(x[1])+"\nName: "+(document.getElementById("sname").value||"-")+"\nDeliver to: "+(document.getElementById("saddr").value||"to be confirmed")+"\nPayment: "+document.getElementById("spay").value}
+var sheet=document.getElementById("sheet"),note=document.getElementById("dnote");
+document.getElementById("review").onclick=function(){msg();note.hidden=true;sheet.hidden=false};
+document.getElementById("back").onclick=function(){sheet.hidden=true};
+document.getElementById("send").onclick=function(){note.hidden=false};
+["sname","saddr"].forEach(function(i){document.getElementById(i).oninput=msg});document.getElementById("spay").onchange=msg;
+drawChips();drawMenu();
+var qr=document.getElementById("qr");
+try{if(typeof QRCode!=="undefined"){new QRCode(qr,{text:location.href.split("#")[0]+"#demo",width:140,height:140,colorDark:"#7c1d2e",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M})}else{qr.style.display="none"}}catch(e){qr.style.display="none"}
+})();
+
+(function(){
+// ===== Lemon Squeezy checkout links: paste one per plan (Share > Checkout link in your Lemon Squeezy dashboard) =====
+var CHECKOUT={"Starter":"","Pro":"","Multi-location":""};
+var PLANS={"Starter":{p:"$24.99",f:["Digital menu with up to 30 items","WhatsApp ordering","Your logo and colors","Hosting and domain included"]},"Pro":{p:"$34.99",f:["Everything in Starter","Unlimited items and categories","Dish photos","Delivery zones and fees","Menu updates included"]},"Multi-location":{p:"$49.99",f:["Everything in Pro","Multiple locations","A WhatsApp number per location","Priority support"]}};
+var V=["demo","terms","privacy","refunds","plan"],cur=null;
+function $(i){return document.getElementById(i)}
+function closeAll(){V.forEach(function(i){$(i).classList.remove("open")});document.documentElement.classList.remove("lock")}
+function openV(id){closeAll();var e=$(id);e.classList.add("open");e.scrollTop=0;document.documentElement.classList.add("lock")}
+function push(h){try{history.pushState(null,"",h)}catch(x){}}
+function fillPlan(n){cur=n;var d=PLANS[n];$("pn").textContent=n;$("pp").textContent=d.p;$("pp2").textContent=d.p;
+$("pf").innerHTML=d.f.map(function(x){return "<li>"+x+"</li>"}).join("");
+$("agree").checked=false;$("pay").disabled=true;$("pnote").hidden=true;
+$("pay").textContent=CHECKOUT[n]?"Continue to secure payment":"Request payment link on WhatsApp";
+$("pwa").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Tavola, I'd like to know more about your digital menu "+n+" plan.")}
+$("agree").onchange=function(){$("pay").disabled=!this.checked};
+$("pay").onclick=function(){
+if(CHECKOUT[cur]){window.open(CHECKOUT[cur],"_blank","noopener");return}
+window.open("https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Tavola, I'd like to subscribe to the "+cur+" plan ("+PLANS[cur].p+"/month). Please send me the payment link."),"_blank","noopener");
+var n=$("pnote");n.textContent="Online checkout is being activated. We’ll send your secure payment link on WhatsApp.";n.hidden=false};
+function route(){var h=location.hash.slice(1);
+if(h==="plan"){if(!cur)fillPlan("Pro");openV("plan")}else if(V.indexOf(h)>-1)openV(h);else closeAll()}
+document.addEventListener("click",function(e){
+var a=e.target.closest&&e.target.closest("a");if(!a)return;
+var pl=a.getAttribute("data-plan");
+if(pl){e.preventDefault();fillPlan(pl);openV("plan");push("#plan");return}
+var href=a.getAttribute("href")||"";
+if(a.hasAttribute("data-close")){e.preventDefault();closeAll();push(href);var t=document.querySelector(href);if(t)t.scrollIntoView();return}
+if(href.charAt(0)==="#"&&V.indexOf(href.slice(1))>-1){e.preventDefault();openV(href.slice(1));push(href)}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeAll();push("#top")}});
+window.addEventListener("hashchange",route);window.addEventListener("popstate",route);
+route();
+})();
+</script>
+</body>
+</html>
